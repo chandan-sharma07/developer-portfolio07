@@ -12,7 +12,16 @@ export default function AboutMe() {
           </h2>
           <div className="about-single-card">
             <p className="about-lead-text">
-              I focus on backend engineering and enjoy designing APIs, database schemas and authentication flows, and I build the React frontends for my projects too.
+              I am a Computer Science Engineering graduate with an interest in backend development and full-stack application development.
+            </p>
+            <p className="about-lead-text">
+              I enjoy designing REST APIs, working with relational and NoSQL databases, implementing authentication systems, and understanding how different parts of an application communicate.
+            </p>
+            <p className="about-lead-text">
+              Through projects like CommerceCore API and Mood Melodies, I have gained practical experience in developing backend services, integrating databases, and building complete web applications.
+            </p>
+            <p className="about-lead-text">
+              I continuously work on improving my problem-solving skills, writing maintainable code, and understanding software engineering fundamentals.
             </p>
           </div>
         </div>

@@ -27,13 +27,15 @@ export default function Hero() {
           </h1>
 
           <p className="hero-role hero-fade" style={{ '--i': 2 }}>
-            B.Tech CSE (2026) | Backend / Full Stack Developer
+            <strong>Backend / Full Stack Developer | B.Tech CSE (2026)</strong>
           </p>
 
           <p className="hero-intro hero-fade" style={{ '--i': 3 }}>
-            I build full-stack web applications using React.js, Node.js, Express.js,
-            MongoDB, MySQL and Redis. My projects include Face Detection Music
-            System, Apex Gurukul School Website, and CommerceCore API (backend).
+            I build backend-driven web applications and REST APIs using Node.js, Express.js, React.js, MongoDB, MySQL, and Redis. I enjoy designing database schemas, implementing authentication, building scalable API architectures, and solving real-world engineering problems.
+          </p>
+
+          <p className="hero-subintro hero-fade" style={{ '--i': 4 }}>
+            Currently exploring opportunities as a Backend Developer, Full Stack Developer, or Software Engineer.
           </p>
 
           <div className="hero-status hero-fade" style={{ '--i': 5 }}>

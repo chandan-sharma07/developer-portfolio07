@@ -7,6 +7,8 @@ const CERTS = [
     provider: 'Oracle',
     providerIcon: 'fas fa-cloud',
     img: '/images/certificates/oracle-ai_page-0001.jpg',
+    certPdf: '/certificates/oracle-ai.pdf',
+    badgeImg: '/images/badges/oracle-Ai_Badge.jpeg',
     alt: 'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate',
     delay: '0s',
   },
@@ -15,6 +17,8 @@ const CERTS = [
     provider: 'Cisco Networking Academy',
     providerIcon: 'fas fa-shield-alt',
     img: '/images/certificates/cisco_page-0001.jpg',
+    certPdf: '/certificates/cisco.pdf',
+    badgeImg: '/images/badges/cisco_Badge_page-0001.jpg',
     alt: 'Cisco Cybersecurity Essentials Certificate',
     delay: '0.1s',
   },
@@ -23,26 +27,9 @@ const CERTS = [
     provider: 'TCS iON',
     providerIcon: 'fas fa-briefcase',
     img: '/images/certificates/tcs-ion_page-0001.jpg',
+    certPdf: '/certificates/tcs-ion.pdf',
     alt: 'TCS iON Career Edge Certificate',
     delay: '0.2s',
-  },
-]
-
-const BADGES = [
-  {
-    label: 'OCI AI Foundations Associate',
-    href: '/images/badges/oracle-Ai_Badge.jpeg',
-    delay: '0.1s',
-  },
-  {
-    label: 'DevOps',
-    href: '/images/badges/devOps_Badge.jpg',
-    delay: '0.2s',
-  },
-  {
-    label: 'Cisco Cybersecurity Essentials',
-    href: '/images/badges/cisco_Badge_page-0001.jpg',
-    delay: '0.3s',
   },
 ]
 
@@ -83,31 +70,29 @@ export default function Certifications() {
                   <i className={cert.providerIcon} /> {cert.provider}
                 </span>
                 <h3 className="cert-name">{cert.name}</h3>
+                <div className="cert-actions">
+                  {cert.certPdf && (
+                    <a
+                      href={assetUrl(cert.certPdf)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm cert-btn"
+                    >
+                      <i className="fas fa-file-pdf" /> Certificate
+                    </a>
+                  )}
+                  {cert.badgeImg && (
+                    <a
+                      href={assetUrl(cert.badgeImg)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn-outline btn-sm cert-btn"
+                    >
+                      <i className="fas fa-award" /> View Badge
+                    </a>
+                  )}
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Badges & Digital Credentials */}
-        <h3 className={`badges-subtitle reveal${visible ? ' visible' : ''}`}>
-          <i className="fas fa-award" aria-hidden="true" /> Badges &amp; Digital Credentials
-        </h3>
-        <div className="badges-grid">
-          {BADGES.map(badge => (
-            <div
-              key={badge.label}
-              className={`badge-card reveal-cascade${visible ? ' visible' : ''}`}
-              style={{ '--cascade-delay': badge.delay }}
-            >
-              <p className="badge-label">{badge.label}</p>
-              <a
-                href={assetUrl(badge.href)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn btn-sm btn-outline badge-view-btn"
-              >
-                <i className="fas fa-external-link-alt" /> View Badge
-              </a>
             </div>
           ))}
         </div>

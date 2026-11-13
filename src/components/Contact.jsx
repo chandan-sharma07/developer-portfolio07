@@ -30,28 +30,50 @@ export default function Contact() {
     setStatus('sending')
     setErrorMsg('')
 
-    const templateParams = {
-      name: formData.name,
-      from_name: formData.name,
-      user_name: formData.name,
-      email: formData.email,
-      from_email: formData.email,
-      user_email: formData.email,
-      reply_to: formData.email,
-      subject: formData.subject,
-      message: formData.message,
-      to_name: 'Chandan Kumar Sharma',
+    const encode = data => {
+      return Object.keys(data)
+        .map(key => encodeURIComponent(key) + '=' + encodeURIComponent(data[key]))
+        .join('&')
     }
 
     try {
-      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
-      setStatus('success')
-      setFormData({ name: '', email: '', subject: '', message: '' })
-      setTimeout(() => setStatus(''), 6000)
+      // 1. Submit to Netlify Forms
+      const netlifyPromise = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encode({ 'form-name': 'contact', ...formData }),
+      })
+
+      // 2. Also send via EmailJS as parallel backup
+      const templateParams = {
+        name: formData.name,
+        from_name: formData.name,
+        user_name: formData.name,
+        email: formData.email,
+        from_email: formData.email,
+        user_email: formData.email,
+        reply_to: formData.email,
+        subject: formData.subject,
+        message: formData.message,
+        to_name: 'Chandan Kumar Sharma',
+      }
+      const emailjsPromise = emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY)
+
+      // Await both (or at least one succeeds)
+      const results = await Promise.allSettled([netlifyPromise, emailjsPromise])
+      const succeeded = results.some(r => r.status === 'fulfilled')
+
+      if (succeeded) {
+        setStatus('success')
+        setFormData({ name: '', email: '', subject: '', message: '' })
+        setTimeout(() => setStatus(''), 6000)
+      } else {
+        throw new Error('Form submission failed')
+      }
     } catch (err) {
-      console.error('EmailJS error:', err)
+      console.error('Submission error:', err)
       setStatus('error')
-      setErrorMsg(err?.text || 'Failed to send message via EmailJS. Please try again.')
+      setErrorMsg('Failed to send message. Please try again or use the Direct Email option.')
     }
   }
 
@@ -75,7 +97,17 @@ export default function Contact() {
           {/* LEFT: Contact Form */}
           <div className="contact-form-card">
             <h3 className="contact-card-title">Send a Message</h3>
-            <form ref={formRef} onSubmit={handleSubmit} className="contact-form">
+            <form
+              ref={formRef}
+              onSubmit={handleSubmit}
+              className="contact-form"
+              name="contact"
+              method="POST"
+              data-netlify="true"
+              data-netlify-honeypot="bot-field"
+            >
+              <input type="hidden" name="form-name" value="contact" />
+              <input type="hidden" name="bot-field" />
               <div className="form-group">
                 <label htmlFor="contact-name" className="form-label">
                   YOUR NAME
@@ -149,7 +181,7 @@ export default function Contact() {
                   className={`fas ${status === 'sending' ? 'fa-spinner fa-spin' : 'fa-paper-plane'}`}
                   aria-hidden="true"
                 />{' '}
-                {status === 'sending' ? 'Sending Message…' : 'Send via Email'}
+                {status === 'sending' ? 'Sending Message…' : 'Send Message'}
               </button>
 
               {status === 'success' && (
@@ -220,7 +252,7 @@ export default function Contact() {
                 <div>
                   <p className="contact-label">Phone</p>
                   <a href="tel:+917079128817" className="contact-val">
-                    +91-7079128817
+                    +91  7079128817
                   </a>
                 </div>
               </div>
@@ -229,19 +261,12 @@ export default function Contact() {
                 <i className="fas fa-map-marker-alt contact-icon" aria-hidden="true" />
                 <div>
                   <p className="contact-label">Location</p>
-                  <p className="contact-val">Bhopal, India</p>
+                  <p className="contact-val">Indore, India</p>
                 </div>
               </div>
             </div>
 
             <div className="contact-actions">
-              <a
-                href="mailto:b.techchandancs@gmail.com"
-                className="btn btn-outline"
-                aria-label="Send email directly"
-              >
-                <i className="fas fa-envelope" aria-hidden="true" /> Direct Email
-              </a>
               <a
                 href="https://linkedin.com/in/chandansharma07"
                 target="_blank"
