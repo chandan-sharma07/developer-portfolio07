@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en" data-composition-duration="3.5">
+  <head><meta charset="UTF-8" /><title>Recovery by Choice</title></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; overflow:hidden; background:#F9F9FF; color:#141B2B; font-family:Inter,Arial,sans-serif; }
+        .clip { position:absolute; inset:0; }
+        .copy { position:absolute; left:150px; top:325px; width:650px; }
+        .kicker { color:#2563EB; font-size:28px; font-weight:700; letter-spacing:3px; text-transform:uppercase; margin-bottom:18px; }
+        h1 { margin:0; max-width:640px; color:#141B2B; font-size:72px; line-height:1.04; letter-spacing:-2px; font-weight:700; }
+        .support { margin-top:25px; max-width:600px; color:#434655; font-size:31px; line-height:1.24; }
+        .choice { position:absolute; left:150px; top:710px; display:flex; align-items:center; gap:15px; color:#12883E; font-size:28px; font-weight:700; }
+        .choice-mark { width:34px; height:34px; border:2px solid #16A34A; border-radius:50%; display:grid; place-items:center; }
+        .choice-mark svg { width:20px; height:20px; }
+        .suggestion { position:absolute; right:155px; top:205px; width:820px; min-height:650px; border:1px solid #DCE2F7; border-radius:22px; background:#FFFFFF; padding:42px; }
+        .sample-tag { display:inline-block; padding:9px 13px; border-radius:7px; background:#FFF7E6; color:#8A4B00; font-size:28px; font-weight:700; letter-spacing:1px; text-transform:uppercase; }
+        .card-title { margin-top:28px; color:#6B7280; font-size:28px; letter-spacing:2px; text-transform:uppercase; font-weight:700; }
+        .suggestion-text { margin-top:15px; color:#141B2B; font-size:39px; line-height:1.2; letter-spacing:-.5px; font-weight:600; }
+        .subcopy { margin-top:18px; color:#6B7280; font-size:28px; }
+        .actions { position:absolute; left:42px; right:42px; bottom:42px; display:flex; gap:16px; }
+        .action { flex:1; display:grid; place-items:center; min-height:78px; border-radius:12px; font-size:28px; font-weight:700; }
+        .apply { color:#FFFFFF; background:#2563EB; box-shadow:0 6px 18px rgba(37,99,235,.18); }
+        .dismiss { color:#141B2B; background:#EEF2FF; border:1px solid #DCE2F7; }
+      </style>
+      <div id="root" data-composition-id="recovery" data-root="true" data-width="1920" data-height="1080" data-duration="3.5">
+        <div id="recovery-copy" class="clip" data-start="0.15" data-duration="3.2" data-track-index="1">
+          <div class="copy">
+            <div class="kicker">Recovery, by choice</div>
+            <h1>Suggestions stay optional.</h1>
+            <div class="support">Review the next step. Apply it, or dismiss it.</div>
+          </div>
+          <div class="choice"><span class="choice-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6" fill="none" stroke="#16A34A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>You choose what changes.</span></div>
+        </div>
+        <div id="recovery-card" class="clip" data-start="0.12" data-duration="3.25" data-track-index="2">
+          <div class="suggestion">
+            <span class="sample-tag">Example</span>
+            <div class="card-title">Suggestion</div>
+            <div class="suggestion-text">15-min weekday target</div>
+            <div class="actions"><div id="apply-button" class="action apply">Apply Change</div><div class="action dismiss">Dismiss</div></div>
+          </div>
+        </div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(".copy", { opacity: 0, x: -22 }, { opacity: 1, x: 0, duration: 0.42, ease: "power3.out" }, 0.12);
+        tl.fromTo(".suggestion", { opacity: 0, y: 25, scale: 0.98 }, { opacity: 1, y: 0, scale: 1, duration: 0.48, ease: "power3.out" }, 0.16);
+        tl.fromTo("#apply-button", { scale: 1 }, { scale: 0.98, duration: 0.1, ease: "power2.out" }, 1.78);
+        tl.to("#apply-button", { scale: 1, duration: 0.14, ease: "power2.out" }, 1.88);
+        tl.fromTo(".choice", { opacity: 0 }, { opacity: 1, duration: 0.28, ease: "power2.out" }, 0.45);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["recovery"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

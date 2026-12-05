@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-composition-duration="3.0">
+  <head><meta charset="UTF-8" /><title>HabitFlow Intro</title></head>
+  <body>
+    <template>
+      <style>
+        #root { position:absolute; inset:0; overflow:hidden; background:#F9F9FF; color:#141B2B; font-family:Inter,Arial,sans-serif; }
+        .intro-lockup { position:absolute; left:245px; top:350px; display:flex; align-items:center; gap:30px; }
+        .brand-mark { width:92px; height:92px; border-radius:24px; background:#2563EB; display:grid; place-items:center; }
+        .brand-mark svg { width:50px; height:50px; }
+        .brand-name { font-size:86px; line-height:1; letter-spacing:-4px; font-weight:700; color:#141B2B; }
+        .tagline { position:absolute; left:250px; top:500px; width:1450px; max-width:1450px; font-size:58px; line-height:1.15; letter-spacing:-1.5px; font-weight:400; color:#434655; }
+        .accent-rule { position:absolute; left:250px; top:618px; height:8px; width:0; border-radius:999px; background:#16A34A; }
+        .eyebrow { position:absolute; left:250px; top:665px; font-size:28px; letter-spacing:2px; color:#434655; text-transform:uppercase; font-weight:700; }
+        .clip { position:absolute; inset:0; }
+      </style>
+      <div id="root" data-composition-id="intro" data-root="true" data-width="1920" data-height="1080" data-duration="3.0">
+        <div id="intro-lockup" class="clip" data-start="0" data-duration="3.0" data-track-index="0">
+          <div class="intro-lockup">
+            <div class="brand-mark"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="34" height="34" rx="5" fill="none" stroke="#ffffff" stroke-width="4"/><path d="m15 24 6 6 13-14" fill="none" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div class="brand-name">HabitFlow</div>
+          </div>
+        </div>
+        <div id="intro-tagline" class="clip" data-start="0.15" data-duration="2.85" data-track-index="1">
+          <div class="tagline">Track less. Understand more. Recover better.</div>
+          <div class="accent-rule"></div>
+        </div>
+        <div id="intro-eyebrow" class="clip" data-start="0.35" data-duration="2.65" data-track-index="1"><div class="eyebrow">A calmer way to build</div></div>
+      </div>
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        tl.fromTo(".brand-mark", { scale: 0.82, rotation: -7 }, { scale: 1, rotation: 0, duration: 0.48, ease: "power3.out" }, 0.05);
+        tl.fromTo(".brand-name", { x: 26 }, { x: 0, duration: 0.5, ease: "power3.out" }, 0.12);
+        tl.fromTo(".tagline", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.42, ease: "power3.out" }, 0.32);
+        tl.fromTo(".accent-rule", { width: 0 }, { width: 480, duration: 0.38, ease: "power2.out" }, 0.83);
+        tl.fromTo(".eyebrow", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.28, ease: "power3.out" }, 0.65);
+        window.__timelines = window.__timelines || {};
+        window.__timelines["intro"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

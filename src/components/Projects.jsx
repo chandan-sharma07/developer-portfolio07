@@ -61,6 +61,47 @@ const PROJECTS = [
   },
   {
     num: '03',
+    type: 'Full-Stack Mobile',
+    featured: true,
+    title: 'HabitFlow',
+    tagline: 'Track less. Understand more. Recover better.',
+    desc: 'HabitFlow is a mobile habit-tracking application designed to help users build consistency, monitor progress, understand behavioral patterns, and recover from missed habits.',
+    video: {
+      src: '/videos/habitflow.mp4',
+      poster: '/images/habitflow-poster.jpg',
+      title: 'HabitFlow promotional video',
+    },
+    outcomesHeading: 'Key Features',
+    twoColOutcomes: true,
+    outcomes: [
+      'Daily and Weekly Habit Tracking — Supports binary, quantity, and duration habits across daily or selected-weekday schedules',
+      'Habit Streaks and Progress Analytics — Computes current and longest streaks with neutral skips and minimum-target support',
+      'AI-Powered Habit Pattern Insights using Gemini — Pairs deterministic pattern detection with read-only Gemini explanations',
+      'Recovery Suggestions with user approval — Proposes actionable habit adjustments that require explicit user approval or dismissal',
+      'Weekly Habit Reviews — Provides a 7-day completion matrix, per-habit completion rates, and weekly highlights',
+      'Reminders and Notification Preferences — Configures per-habit reminder times, quiet hours, and category-level push toggles',
+    ],
+    tech: [
+      'Expo',
+      'React Native',
+      'TypeScript',
+      'Expo Router',
+      'NativeWind',
+      'TanStack Query',
+      'Zustand',
+      'Node.js',
+      'Express.js',
+      'MongoDB',
+      'Mongoose',
+      'Gemini API',
+    ],
+    revealClass: 'reveal-left',
+    links: {
+      github: 'https://github.com/chandan-sharma07/habitflow',
+    },
+  },
+  {
+    num: '04',
     type: 'Frontend Project',
     title: 'Apex Gurukul School Website',
     desc: 'A responsive 7-page school website built with React.js, featuring client-side routing, modular component architecture, and cross-device responsive design.',
@@ -70,7 +111,7 @@ const PROJECTS = [
       'Deployed on Vercel with high performance and accessibility',
     ],
     tech: ['React.js', 'React Router DOM', 'React-Bootstrap'],
-    revealClass: 'reveal-left',
+    revealClass: 'reveal-right',
     links: {
       live: 'https://ninecodedot.vercel.app',
       github: 'https://github.com/chandan-sharma07/playSchool',
@@ -132,6 +173,7 @@ export default function Projects() {
                       preload="metadata"
                       loading="lazy"
                       playsInline
+                      poster={video.poster ? assetUrl(video.poster) : undefined}
                       width={1920}
                       height={1080}
                       aria-label={video.title}

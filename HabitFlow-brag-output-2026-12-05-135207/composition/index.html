@@ -1,0 +1,42 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"blue","type":"color","label":"HabitFlow blue","default":"#2563EB"},
+    {"id":"green","type":"color","label":"Progress green","default":"#16A34A"},
+    {"id":"ground","type":"color","label":"Canvas","default":"#F9F9FF"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>HabitFlow — Product Launch</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: #F9F9FF; }
+      #root { position: absolute; inset: 0; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-root="true" data-start="0" data-duration="20" data-width="1920" data-height="1080">
+      <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-start="0" data-duration="3.0" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="today" class="clip" data-composition-id="today" data-composition-src="compositions/today.html" data-start="3.0" data-duration="2.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="habits" class="clip" data-composition-id="habits" data-composition-src="compositions/habits.html" data-start="5.4" data-duration="3.2" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="insights" class="clip" data-composition-id="insights" data-composition-src="compositions/insights.html" data-start="8.6" data-duration="3.1" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="recovery" class="clip" data-composition-id="recovery" data-composition-src="compositions/recovery.html" data-start="11.7" data-duration="3.5" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="review" class="clip" data-composition-id="review" data-composition-src="compositions/review.html" data-start="15.2" data-duration="2.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="close" class="clip" data-composition-id="close" data-composition-src="compositions/close.html" data-start="17.6" data-duration="2.4" data-track-index="0" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+
+      <audio id="music" class="clip" src="assets/music/happy-beats-business-moves-vol-1-by-ende-dot-app.mp3" data-start="0" data-duration="20" data-track-index="8" data-volume="0.22" data-fade-in="0.3" data-fade-out="0.6"></audio>
+      <audio id="daily-check" class="clip" src="assets/sfx/interface/click_003.ogg" data-start="4.2" data-duration="0.02" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="insight-reveal" class="clip" src="assets/sfx/impact/impactSoft_medium_001.ogg" data-start="8.62" data-duration="0.19" data-track-index="9" data-volume="0.48"></audio>
+      <audio id="approval-tap" class="clip" src="assets/sfx/interface/click_003.ogg" data-start="13.51" data-duration="0.02" data-track-index="9" data-volume="0.55"></audio>
+      <audio id="prefs-toggle" class="clip" src="assets/sfx/interface/switch_007.ogg" data-start="16.95" data-duration="0.62" data-track-index="9" data-volume="0.4"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>
