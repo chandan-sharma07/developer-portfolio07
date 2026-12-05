@@ -705,11 +705,35 @@ label {
   text-transform: uppercase;
 }
 
+.project-card--featured {
+  border-color: rgba(226, 115, 61, 0.35);
+}
+
+.project-card--featured:hover {
+  border-color: rgba(226, 115, 61, 0.65);
+}
+
 .project-right-panel {
   padding: 2rem;
   display: flex;
   flex-direction: column;
   gap: 1.2rem;
+  min-width: 0;
+}
+
+.project-header-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.project-title-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
 }
 
 .project-title {
@@ -717,6 +741,45 @@ label {
   font-weight: 700;
   color: var(--text);
   margin: 0;
+}
+
+.project-tagline {
+  font-size: 0.94rem;
+  font-weight: 500;
+  color: var(--accent);
+  margin: 0;
+}
+
+.project-featured-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.7rem;
+  background: var(--bg);
+  border: 1px solid rgba(226, 115, 61, 0.4);
+  border-radius: 6px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.project-video-wrap {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  overflow: hidden;
+}
+
+.project-video {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: contain;
+  background: var(--bg);
 }
 
 .project-desc {
@@ -747,6 +810,14 @@ label {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
+}
+
+@media (min-width: 769px) {
+  .project-outcomes--grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1.5rem;
+  }
 }
 
 .outcome-item {

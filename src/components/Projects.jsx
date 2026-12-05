@@ -1,4 +1,5 @@
 import useInView from '../hooks/useInView'
+import assetUrl from '../assetUrl'
 
 const PROJECTS = [
   {
@@ -21,18 +22,40 @@ const PROJECTS = [
   },
   {
     num: '02',
-    type: 'Frontend + API Project',
-    title: 'Face Detection Music System',
-    desc: 'A responsive full-stack web application that recommends music based on real-time facial expressions, featuring custom REST API endpoints, JWT authentication, and interactive animations.',
+    type: 'Full-Stack Project',
+    featured: true,
+    title: 'Mood Melodies',
+    tagline: 'Music that follows your mood.',
+    desc: 'Mood Melodies is a full-stack music recommendation web application that uses MediaPipe FaceLandmarker for browser-based facial expression analysis to estimate a user’s mood and recommend matching music from the Jamendo catalog.',
+    video: {
+      src: '/videos/mood-melodies.mp4',
+      title: 'Mood Melodies promotional video',
+    },
+    outcomesHeading: 'Key Features',
+    twoColOutcomes: true,
     outcomes: [
-      'Designed REST API endpoints to process facial-expression inputs and return matched tracks',
-      'Implemented JWT-based authentication covering login and signup flows for personalized sessions',
-      'Built a responsive React.js interface with Framer Motion animations across devices',
+      'Facial Expression Detection — Uses MediaPipe FaceLandmarker in the browser via WebAssembly',
+      'Mood Recognition — Estimates mood from facial expression blendshape signals',
+      'Mood-Based Music Recommendations — Recommends tracks for detected or selected moods via Jamendo API',
+      'Music Player — Provides audio playback controls and interactive queue management',
+      'Manual Mood Selection — Allows instant manual mood switching without requiring a camera',
+      'Responsive User Interface — Interactive SCSS interface across Listen, Insights, History, and Settings',
     ],
-    tech: ['React.js', 'REST APIs', 'JWT', 'Framer Motion'],
+    tech: [
+      'React 19',
+      'Vite',
+      'SCSS',
+      'MediaPipe FaceLandmarker',
+      'Node.js',
+      'Express 5',
+      'MongoDB',
+      'Mongoose',
+      'Redis',
+      'Jamendo API',
+    ],
     revealClass: 'reveal-right',
     links: {
-      live: 'https://mood-melodies-pi.vercel.app',
+      live: 'https://mood-melodies-pi.vercel.app/',
       github: 'https://github.com/chandan-sharma07/Mood-Melodies',
     },
   },
@@ -65,18 +88,64 @@ export default function Projects() {
           Featured <span className="accent">Projects</span>
         </h2>
         <div className="projects-grid">
-          {PROJECTS.map(({ num, type, title, desc, outcomes, tech, revealClass, links }) => (
-            <div key={num} className={`project-card ${revealClass}${visible ? ' visible' : ''}`}>
+          {PROJECTS.map(({
+            num,
+            type,
+            featured,
+            title,
+            tagline,
+            desc,
+            video,
+            outcomesHeading,
+            twoColOutcomes,
+            outcomes,
+            tech,
+            revealClass,
+            links,
+          }) => (
+            <div
+              key={num}
+              className={`project-card${featured ? ' project-card--featured' : ''} ${revealClass}${visible ? ' visible' : ''}`}
+            >
               <div className="project-left-panel">
                 <div className="project-num">{num}</div>
                 <div className="project-type">{type}</div>
               </div>
               <div className="project-right-panel">
-                <h3 className="project-title">{title}</h3>
+                <div className="project-header-row">
+                  <div className="project-title-group">
+                    <h3 className="project-title">{title}</h3>
+                    {tagline && <p className="project-tagline">{tagline}</p>}
+                  </div>
+                  {featured && (
+                    <span className="project-featured-badge">
+                      <i className="fas fa-star" aria-hidden="true" /> Featured Project
+                    </span>
+                  )}
+                </div>
                 <p className="project-desc">{desc}</p>
+                {video && (
+                  <div className="project-video-wrap">
+                    <video
+                      className="project-video"
+                      controls
+                      preload="metadata"
+                      loading="lazy"
+                      playsInline
+                      width={1920}
+                      height={1080}
+                      aria-label={video.title}
+                    >
+                      <source src={assetUrl(video.src)} type="video/mp4" />
+                      Your browser does not support the video tag.
+                    </video>
+                  </div>
+                )}
                 <div className="project-outcomes-wrap">
-                  <h4 className="project-outcomes-heading">Key Implementation &amp; Outcomes</h4>
-                  <ul className="project-outcomes">
+                  <h4 className="project-outcomes-heading">
+                    {outcomesHeading || 'Key Implementation & Outcomes'}
+                  </h4>
+                  <ul className={`project-outcomes${twoColOutcomes ? ' project-outcomes--grid' : ''}`}>
                     {outcomes.map((o, i) => (
                       <li key={i} className="outcome-item">
                         <span className="outcome-bullet" aria-hidden="true" />
@@ -96,7 +165,7 @@ export default function Projects() {
                       href={links.live}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn btn-outline btn-sm"
+                      className={`btn ${featured ? 'btn-primary' : 'btn-outline'} btn-sm`}
                     >
                       <i className="fas fa-external-link-alt" /> Live Demo
                     </a>
